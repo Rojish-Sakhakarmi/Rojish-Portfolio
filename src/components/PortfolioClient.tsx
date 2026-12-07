@@ -98,7 +98,7 @@ const MinimalFocusBadge = () => (
 );
 
 const FEATURED_SLUGS = [
-    "is-forex-trading-legal-in-nepal",
+  "is-forex-trading-legal-in-nepal",
   "what-are-prop-firms-in-forex",
 ];
 
@@ -562,7 +562,6 @@ export default function PortfolioClient({
                     </div>
                     <div className="mt-6 flex flex-wrap gap-3">
                       <a href="/contact" onClick={(e) => navigateTo("/contact", e)} className="inline-flex items-center gap-2 rounded-full bg-[var(--text)] text-[var(--bg)] px-5 py-3 text-xs sm:text-sm font-semibold hover:scale-105 active:scale-95 transition-transform">Say hello <ArrowUpRight size={16} /></a>
-                      <a href="/Rojish_Resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-[var(--border-dark)] px-5 py-3 text-xs sm:text-sm font-medium hover:bg-[var(--text)] hover:text-[var(--bg)] hover:border-[var(--text)] active:scale-95 transition-all">Resume <ArrowUpRight size={15} /></a>
                     </div>
                   </div>
                 </div>
@@ -950,19 +949,6 @@ export default function PortfolioClient({
                     >
                       <IconInstagram size={14} className="shrink-0" />
                       <span className="leading-none">Instagram</span>
-                      <ArrowUpRight size={12} className="shrink-0 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                    </a>
-
-                    <span className="hidden sm:inline select-none leading-none opacity-40">•</span>
-
-                    <a
-                      href="/Rojish_Resume.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group w-full sm:w-auto px-4 py-2 sm:p-0 rounded-xl sm:rounded-none border sm:border-none border-[var(--border)] bg-[var(--bg-card)] sm:bg-transparent inline-flex items-center justify-center gap-2 hover:text-[var(--text)] transition-all leading-none"
-                    >
-                      <IconFileText size={14} className="shrink-0" />
-                      <span className="leading-none">Resume</span>
                       <ArrowUpRight size={12} className="shrink-0 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                     </a>
                   </motion.div>
