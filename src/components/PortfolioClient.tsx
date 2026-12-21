@@ -143,9 +143,15 @@ export default function PortfolioClient({
   );
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const POSTS_PER_PAGE = 10;
   const [scrollProgress, setScrollProgress] = useState(0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [nepalTime, setNepalTime] = useState("");
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeCategory, searchQuery]);
 
   useEffect(() => {
     const fetchLivePosts = async () => {
@@ -278,6 +284,12 @@ export default function PortfolioClient({
     const matchesSearch = [post.title, post.excerpt, (post.body || []).join(" ")].join(" ").toLowerCase().includes(query);
     return matchesCategory && matchesSearch;
   });
+
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / POSTS_PER_PAGE));
+  const paginatedPosts = filteredPosts.slice(
+    (currentPage - 1) * POSTS_PER_PAGE,
+    currentPage * POSTS_PER_PAGE
+  );
 
   const activePost = posts.find((post) => post.slug === activePostSlug);
 
@@ -753,31 +765,108 @@ export default function PortfolioClient({
               />
             </div>
 
-            {filteredPosts.length > 0 && (
-              <div className="divide-y divide-[var(--border)] border-t border-[var(--border)] mt-4">
-                {filteredPosts.map((post) => (
-                  <a
-                    key={post.slug}
-                    href={`/blog/${post.slug}`}
-                    onClick={(e) => navigateTo(`/blog/${post.slug}`, e)}
-                    className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 py-5 px-3 hover:bg-[var(--bg-hover)] rounded-2xl transition-all group relative overflow-hidden"
-                  >
-                    <div className="sm:col-span-3 text-xs text-[var(--text-subtle)] font-mono flex flex-col justify-center gap-1">
-                      <span className="font-semibold text-[var(--text-muted)]">{post.category}</span>
-                      <span className="text-[10px] text-[var(--text-subtle)]">{post.date} · {post.readTime}</span>
-                    </div>
-                    <div className="sm:col-span-8 space-y-1.5">
-                      <h3 className="font-semibold text-base sm:text-lg group-hover:underline leading-snug tracking-tight text-[var(--text)]">
-                        {post.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[var(--text-muted)] line-clamp-2 leading-relaxed">{post.excerpt}</p>
-                    </div>
-                    <div className="sm:col-span-1 flex items-center justify-end">
-                      <span className="text-[var(--text-muted)] group-hover:translate-x-1.5 transition-transform font-bold text-lg">→</span>
-                    </div>
-                  </a>
-                ))}
-              </div>
+            {paginatedPosts.length > 0 && (
+              <>
+                <div className="divide-y divide-[var(--border)] border-t border-[var(--border)] mt-4">
+                  {paginatedPosts.map((post) => (
+                    <a
+                      key={post.slug}
+                      href={`/blog/${post.slug}`}
+                      onClick={(e) => navigateTo(`/blog/${post.slug}`, e)}
+                      className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 py-5 px-3 hover:bg-[var(--bg-hover)] rounded-2xl transition-all group relative overflow-hidden"
+                    >
+                      <div className="sm:col-span-3 text-xs text-[var(--text-subtle)] font-mono flex flex-col justify-center gap-1">
+                        <span className="font-semibold text-[var(--text-muted)]">{post.category}</span>
+                        <span className="text-[10px] text-[var(--text-subtle)]">{post.date} · {post.readTime}</span>
+                      </div>
+                      <div className="sm:col-span-8 space-y-1.5">
+                        <h3 className="font-semibold text-base sm:text-lg group-hover:underline leading-snug tracking-tight text-[var(--text)]">
+                          {post.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[var(--text-muted)] line-clamp-2 leading-relaxed">{post.excerpt}</p>
+                      </div>
+                      <div className="sm:col-span-1 flex items-center justify-end">
+                        <span className="text-[var(--text-muted)] group-hover:translate-x-1.5 transition-transform font-bold text-lg">→</span>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+
+                {totalPages > 1 && (
+                  <div className="flex items-center justify-center gap-1 sm:gap-2 pt-8 mt-6 border-t border-[var(--border)]">
+                    <button
+                      onClick={() => {
+                        setCurrentPage((prev) => Math.max(1, prev - 1));
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }}
+                      disabled={currentPage === 1}
+                      aria-label="Previous page"
+                      className="px-3 py-1.5 text-xs font-mono text-[var(--text-subtle)] hover:text-[var(--text)] disabled:opacity-25 disabled:cursor-not-allowed transition-colors"
+                    >
+                      ←
+                    </button>
+
+                    {Array.from({ length: totalPages }, (_, i) => i + 1)
+                      .filter(
+                        (page) =>
+                          page === 1 ||
+                          page === totalPages ||
+                          Math.abs(page - currentPage) <= 1
+                      )
+                      .reduce<(number | "...")[]>((acc, page, idx, arr) => {
+                        if (idx > 0 && page - arr[idx - 1] > 1) {
+                          acc.push("...");
+                        }
+                        acc.push(page);
+                        return acc;
+                      }, [])
+                      .map((item, idx) =>
+                        item === "..." ? (
+                          <span
+                            key={`dots-${idx}`}
+                            className="px-1.5 text-xs font-mono text-[var(--text-subtle)] select-none"
+                          >
+                            /
+                          </span>
+                        ) : (
+                          <button
+                            key={item}
+                            onClick={() => {
+                              setCurrentPage(item);
+                              window.scrollTo({ top: 0, behavior: "smooth" });
+                            }}
+                            className={`relative px-2.5 py-1.5 text-xs font-mono transition-colors ${
+                              currentPage === item
+                                ? "text-[var(--text)] font-bold"
+                                : "text-[var(--text-subtle)] hover:text-[var(--text)]"
+                            }`}
+                          >
+                            {String(item).padStart(2, "0")}
+                            {currentPage === item && (
+                              <motion.span
+                                layoutId="activePageLine"
+                                className="absolute left-2 right-2 bottom-0 h-[1.5px] bg-[var(--text)]"
+                                transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                              />
+                            )}
+                          </button>
+                        )
+                      )}
+
+                    <button
+                      onClick={() => {
+                        setCurrentPage((prev) => Math.min(totalPages, prev + 1));
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }}
+                      disabled={currentPage === totalPages}
+                      aria-label="Next page"
+                      className="px-3 py-1.5 text-xs font-mono text-[var(--text-subtle)] hover:text-[var(--text)] disabled:opacity-25 disabled:cursor-not-allowed transition-colors"
+                    >
+                      →
+                    </button>
+                  </div>
+                )}
+              </>
             )}
 
             {!showFeaturedSection && filteredPosts.length === 0 && (
