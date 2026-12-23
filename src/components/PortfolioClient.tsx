@@ -102,6 +102,19 @@ const FEATURED_SLUGS = [
   "what-are-prop-firms-in-forex",
 ];
 
+const MERGED_CATEGORIES = new Set([
+  "Systems & Tech",
+  "System & Tech",
+  "Systems and Tech",
+  "System and Tech",
+  "Business Development",
+  "Brand Strategy",
+]);
+
+function getDisplayCategory(category: string) {
+  return MERGED_CATEGORIES.has(category) ? "Strategy & Tech" : category;
+}
+
 const EMAIL = "hello@rojish-sakhakarmi.com.np";
 const LINKEDIN = "https://linkedin.com/in/rojish0";
 const INSTAGRAM = "https://instagram.com/rojish0";
@@ -144,7 +157,7 @@ export default function PortfolioClient({
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-  const POSTS_PER_PAGE = 10;
+  const POSTS_PER_PAGE = 5;
   const [scrollProgress, setScrollProgress] = useState(0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [nepalTime, setNepalTime] = useState("");
@@ -268,22 +281,37 @@ export default function PortfolioClient({
   const isBlogsPage = currentPath === "/blogs" || currentPath === "/blog";
   const isPostRoute = currentPath.startsWith("/blog/");
   const activePostSlug = isPostRoute ? currentPath.slice("/blog/".length) : null;
-  const categories = ["All", ...Array.from(new Set(posts.map((post) => post.category)))];
+
+  const categories = [
+    "All",
+    ...Array.from(new Set(posts.map((post) => getDisplayCategory(post.category)))),
+  ];
+
+  const sortByDateDesc = (a: BlogPost, b: BlogPost) =>
+    (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0);
 
   const isPostFeatured = (post: BlogPost) =>
     Boolean(post.featured) || FEATURED_SLUGS.includes(post.slug);
 
-  const featuredPosts = posts.filter(isPostFeatured);
-  const showFeaturedSection =
+  const featuredPosts = posts.filter(isPostFeatured).sort(sortByDateDesc);
+  const canShowFeatured =
     featuredPosts.length > 0 && activeCategory === "All" && !searchQuery.trim();
+  const showFeaturedSection = canShowFeatured && currentPage === 1;
 
-  const filteredPosts = posts.filter((post) => {
-    if (showFeaturedSection && isPostFeatured(post)) return false;
-    const matchesCategory = activeCategory === "All" || post.category === activeCategory;
-    const query = searchQuery.toLowerCase();
-    const matchesSearch = [post.title, post.excerpt, (post.body || []).join(" ")].join(" ").toLowerCase().includes(query);
-    return matchesCategory && matchesSearch;
-  });
+  const filteredPosts = posts
+    .filter((post) => {
+      if (canShowFeatured && isPostFeatured(post)) return false;
+      const displayCategory = getDisplayCategory(post.category);
+      const matchesCategory =
+        activeCategory === "All" || displayCategory === activeCategory;
+      const query = searchQuery.toLowerCase();
+      const matchesSearch = [post.title, post.excerpt, (post.body || []).join(" ")]
+        .join(" ")
+        .toLowerCase()
+        .includes(query);
+      return matchesCategory && matchesSearch;
+    })
+    .sort(sortByDateDesc);
 
   const totalPages = Math.max(1, Math.ceil(filteredPosts.length / POSTS_PER_PAGE));
   const paginatedPosts = filteredPosts.slice(
@@ -294,7 +322,7 @@ export default function PortfolioClient({
   const activePost = posts.find((post) => post.slug === activePostSlug);
 
   return (
-    <div className="min-h-screen max-w-full overflow-x-hidden bg-[var(--bg)] text-[var(--text)] transition-colors duration-200 selection:bg-[var(--text)] selection:text-[var(--bg)]">
+    <div className="min-h-screen flex flex-col max-w-full overflow-x-hidden bg-[var(--bg)] text-[var(--text)] transition-colors duration-200 selection:bg-[var(--text)] selection:text-[var(--bg)]">
       <style dangerouslySetInnerHTML={{__html: `
         [data-theme='dark'] {
           --bg: #050505;
@@ -338,7 +366,7 @@ export default function PortfolioClient({
         </div>
       </header>
 
-      <main className="max-w-[1240px] mx-auto px-5 sm:px-8 overflow-hidden">
+      <main className="flex-1 w-full max-w-[1240px] mx-auto px-5 sm:px-8 overflow-hidden">
         {activePostSlug ? (
           activePost ? (
             /* --- READ ESSAY VIEW --- */
@@ -354,12 +382,14 @@ export default function PortfolioClient({
 
               <div className="pb-8 mb-10 border-b border-[var(--border)]">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--text-subtle)] mb-3">
-                  <span className="px-2.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border)] text-[var(--text)] font-medium">{activePost.category}</span>
-                  <span>•</span>
+                  <span className="px-2.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border)] text-[var(--text)] font-medium">
+                    {getDisplayCategory(activePost.category)}
+                  </span>
+                  <span>/</span>
                   <span>{activePost.date}</span>
                   {activePost.readTime && (
                     <>
-                      <span>•</span>
+                      <span>/</span>
                       <span>{activePost.readTime}</span>
                     </>
                   )}
@@ -388,7 +418,10 @@ export default function PortfolioClient({
 
               {/* --- CARD NAVIGATION (CATEGORY SCOPED) --- */}
               {(() => {
-                const categoryPosts = posts.filter(p => p.category === activePost.category);
+                const activeDisplayCat = getDisplayCategory(activePost.category);
+                const categoryPosts = posts
+                  .filter(p => getDisplayCategory(p.category) === activeDisplayCat)
+                  .sort(sortByDateDesc);
                 const catIndex = categoryPosts.findIndex(p => p.slug === activePost.slug);
                 const scopedPrev = catIndex > 0 ? categoryPosts[catIndex - 1] : null;
                 const scopedNext = catIndex >= 0 && catIndex < categoryPosts.length - 1 ? categoryPosts[catIndex + 1] : null;
@@ -396,7 +429,7 @@ export default function PortfolioClient({
                 return (
                   <div className="mt-12 pt-8 border-t border-[var(--border)]">
                     <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[var(--text-subtle)] mb-4">
-                      More in {activePost.category} ({catIndex + 1} of {categoryPosts.length})
+                      More in {activeDisplayCat} ({catIndex + 1} of {categoryPosts.length})
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -415,7 +448,7 @@ export default function PortfolioClient({
                         </a>
                       ) : (
                         <div className="hidden sm:block p-5 rounded-2xl border border-dashed border-[var(--border)]/50 opacity-40">
-                          <span className="text-xs font-mono text-[var(--text-subtle)]">First post in {activePost.category}</span>
+                          <span className="text-xs font-mono text-[var(--text-subtle)]">Newest post in {activeDisplayCat}</span>
                         </div>
                       )}
 
@@ -434,7 +467,7 @@ export default function PortfolioClient({
                         </a>
                       ) : (
                         <div className="p-5 rounded-2xl border border-dashed border-[var(--border)]/50 opacity-40 text-right sm:col-start-2">
-                          <span className="text-xs font-mono text-[var(--text-subtle)]">Latest post in {activePost.category}</span>
+                          <span className="text-xs font-mono text-[var(--text-subtle)]">Oldest post in {activeDisplayCat}</span>
                         </div>
                       )}
                     </div>
@@ -691,23 +724,33 @@ export default function PortfolioClient({
             </section>
           </article>
         ) : isBlogsPage ? (
-          /* --- MINIMAL BLOGS LIST --- */
-          <section className="pt-6 sm:pt-10 pb-2">
-            <div className="mb-6 pb-5 border-b border-[var(--border)]">
-              <span className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--text-subtle)] font-bold mb-2 block">[ ESSAYS & FIELD NOTES ]</span>
-              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
-                Blogs & Perspectives
-              </h1>
-              <p className="text-[var(--text-muted)] text-sm sm:text-base mt-2 max-w-xl">
-                Curated thoughts on strategy, technology, markets, and human decision-making. Clear ideas, high density.
-              </p>
+          /* --- CREATIVE EDITORIAL BLOGS LIST --- */
+          <section className="pt-6 sm:pt-10 pb-8">
+            <div className="mb-6 pb-5 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <span className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--text-subtle)] font-bold mb-2 block">[ ESSAYS & FIELD NOTES ]</span>
+                <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
+                  Blogs &{" "}
+                  <span className="relative inline-block">
+                    <span>Perspectives</span>
+                    <DoodleCleanUnderline />
+                  </span>
+                </h1>
+                <p className="text-[var(--text-muted)] text-sm sm:text-base mt-3 max-w-xl">
+                  Curated thoughts on strategy, technology, markets, and human decision-making. Clear ideas, high density.
+                </p>
+              </div>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-card)] text-[11px] font-mono text-[var(--text-subtle)] self-start sm:self-auto shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--text)]" />
+                <span>{posts.length} Essays Indexed</span>
+              </div>
             </div>
 
-            {/* --- PINNED / FEATURED ESSAYS --- */}
+            {/* --- PINNED / FEATURED ESSAYS (PAGE 1 ONLY) --- */}
             {showFeaturedSection && (
-              <div className="mb-6">
+              <div className="mb-7">
                 <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-[var(--text-subtle)] font-bold mb-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--text)]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--text)] animate-pulse" />
                   <span>Featured & Pinned</span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -716,14 +759,15 @@ export default function PortfolioClient({
                       key={post.slug}
                       href={`/blog/${post.slug}`}
                       onClick={(e) => navigateTo(`/blog/${post.slug}`, e)}
-                      className="group rounded-2xl border border-[var(--border-dark)] bg-[var(--bg-card)] p-4 sm:p-5 flex flex-col justify-between hover:border-[var(--text)] transition-all"
+                      className="group relative rounded-2xl border border-[var(--border-dark)] bg-[var(--bg-card)] p-5 flex flex-col justify-between hover:border-[var(--text)] hover:-translate-y-0.5 transition-all overflow-hidden"
                     >
+                      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--text)] to-transparent opacity-0 group-hover:opacity-60 transition-opacity" />
                       <div>
                         <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[var(--text-subtle)] mb-2.5">
                           <span className="px-2.5 py-0.5 rounded-full bg-[var(--bg-subtle)] border border-[var(--border)] text-[var(--text)] font-medium">
-                            {post.category}
+                            {getDisplayCategory(post.category)}
                           </span>
-                          <span>★ Pinned · {post.readTime}</span>
+                          <span>★ Pinned{post.readTime ? ` / ${post.readTime}` : ""}</span>
                         </div>
                         <h2 className="text-base sm:text-lg font-bold tracking-tight leading-snug text-[var(--text)] group-hover:underline mb-1.5">
                           {post.title}
@@ -732,10 +776,10 @@ export default function PortfolioClient({
                           {post.excerpt}
                         </p>
                       </div>
-                      <div className="mt-3.5 pt-2.5 border-t border-[var(--border)]/60 flex items-center justify-between text-[11px] font-mono text-[var(--text-subtle)]">
+                      <div className="mt-4 pt-3 border-t border-[var(--border)]/60 flex items-center justify-between text-[11px] font-mono text-[var(--text-subtle)]">
                         <span>{post.date}</span>
-                        <span className="text-[var(--text)] font-bold group-hover:translate-x-1 transition-transform">
-                          Read essay →
+                        <span className="text-[var(--text)] font-bold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                          Read essay <ArrowRight size={13} strokeWidth={2.2} />
                         </span>
                       </div>
                     </a>
@@ -768,32 +812,55 @@ export default function PortfolioClient({
             {paginatedPosts.length > 0 && (
               <>
                 <div className="divide-y divide-[var(--border)] border-t border-[var(--border)] mt-4">
-                  {paginatedPosts.map((post) => (
-                    <a
-                      key={post.slug}
-                      href={`/blog/${post.slug}`}
-                      onClick={(e) => navigateTo(`/blog/${post.slug}`, e)}
-                      className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 py-5 px-3 hover:bg-[var(--bg-hover)] rounded-2xl transition-all group relative overflow-hidden"
-                    >
-                      <div className="sm:col-span-3 text-xs text-[var(--text-subtle)] font-mono flex flex-col justify-center gap-1">
-                        <span className="font-semibold text-[var(--text-muted)]">{post.category}</span>
-                        <span className="text-[10px] text-[var(--text-subtle)]">{post.date} · {post.readTime}</span>
-                      </div>
-                      <div className="sm:col-span-8 space-y-1.5">
-                        <h3 className="font-semibold text-base sm:text-lg group-hover:underline leading-snug tracking-tight text-[var(--text)]">
-                          {post.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-[var(--text-muted)] line-clamp-2 leading-relaxed">{post.excerpt}</p>
-                      </div>
-                      <div className="sm:col-span-1 flex items-center justify-end">
-                        <span className="text-[var(--text-muted)] group-hover:translate-x-1.5 transition-transform font-bold text-lg">→</span>
-                      </div>
-                    </a>
-                  ))}
+                  {paginatedPosts.map((post, idx) => {
+                    const displayIndex = String(
+                      (currentPage - 1) * POSTS_PER_PAGE + idx + 1
+                    ).padStart(2, "0");
+
+                    return (
+                      <motion.a
+                        key={post.slug}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.28, delay: idx * 0.04 }}
+                        href={`/blog/${post.slug}`}
+                        onClick={(e) => navigateTo(`/blog/${post.slug}`, e)}
+                        className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 py-5 px-3 hover:bg-[var(--bg-hover)] rounded-2xl transition-all group relative overflow-hidden items-center"
+                      >
+                        <div className="sm:col-span-1 hidden sm:flex items-center">
+                          <span className="font-mono text-lg font-bold text-[var(--text-subtle)]/50 group-hover:text-[var(--text)] transition-colors">
+                            {displayIndex}
+                          </span>
+                        </div>
+                        <div className="sm:col-span-3 text-xs text-[var(--text-subtle)] font-mono flex flex-col justify-center gap-1">
+                          <span className="font-semibold text-[var(--text-muted)] group-hover:text-[var(--text)] transition-colors">
+                            {getDisplayCategory(post.category)}
+                          </span>
+                          <span className="text-[10px] text-[var(--text-subtle)]">
+                            {post.date}
+                            {post.readTime ? ` / ${post.readTime}` : ""}
+                          </span>
+                        </div>
+                        <div className="sm:col-span-7 space-y-1.5">
+                          <h3 className="font-semibold text-base sm:text-lg group-hover:underline leading-snug tracking-tight text-[var(--text)]">
+                            {post.title}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-[var(--text-muted)] line-clamp-2 leading-relaxed">
+                            {post.excerpt}
+                          </p>
+                        </div>
+                        <div className="sm:col-span-1 flex items-center justify-end">
+                          <span className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-muted)] group-hover:bg-[var(--text)] group-hover:text-[var(--bg)] group-hover:border-[var(--text)] group-hover:translate-x-1 transition-all shrink-0">
+                            <ArrowRight size={14} strokeWidth={2.2} />
+                          </span>
+                        </div>
+                      </motion.a>
+                    );
+                  })}
                 </div>
 
                 {totalPages > 1 && (
-                  <div className="flex items-center justify-center gap-1 sm:gap-2 pt-8 mt-6 border-t border-[var(--border)]">
+                  <div className="flex items-center justify-center gap-2 pt-8 mt-6 border-t border-[var(--border)]">
                     <button
                       onClick={() => {
                         setCurrentPage((prev) => Math.max(1, prev - 1));
@@ -801,57 +868,52 @@ export default function PortfolioClient({
                       }}
                       disabled={currentPage === 1}
                       aria-label="Previous page"
-                      className="px-3 py-1.5 text-xs font-mono text-[var(--text-subtle)] hover:text-[var(--text)] disabled:opacity-25 disabled:cursor-not-allowed transition-colors"
+                      className="h-9 px-3.5 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] text-xs font-mono font-bold text-[var(--text)] hover:border-[var(--text)] hover:bg-[var(--bg-hover)] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                     >
-                      ←
+                      ← Prev
                     </button>
 
-                    {Array.from({ length: totalPages }, (_, i) => i + 1)
-                      .filter(
-                        (page) =>
-                          page === 1 ||
-                          page === totalPages ||
-                          Math.abs(page - currentPage) <= 1
-                      )
-                      .reduce<(number | "...")[]>((acc, page, idx, arr) => {
-                        if (idx > 0 && page - arr[idx - 1] > 1) {
-                          acc.push("...");
-                        }
-                        acc.push(page);
-                        return acc;
-                      }, [])
-                      .map((item, idx) =>
-                        item === "..." ? (
-                          <span
-                            key={`dots-${idx}`}
-                            className="px-1.5 text-xs font-mono text-[var(--text-subtle)] select-none"
-                          >
-                            /
-                          </span>
-                        ) : (
-                          <button
-                            key={item}
-                            onClick={() => {
-                              setCurrentPage(item);
-                              window.scrollTo({ top: 0, behavior: "smooth" });
-                            }}
-                            className={`relative px-2.5 py-1.5 text-xs font-mono transition-colors ${
-                              currentPage === item
-                                ? "text-[var(--text)] font-bold"
-                                : "text-[var(--text-subtle)] hover:text-[var(--text)]"
-                            }`}
-                          >
-                            {String(item).padStart(2, "0")}
-                            {currentPage === item && (
-                              <motion.span
-                                layoutId="activePageLine"
-                                className="absolute left-2 right-2 bottom-0 h-[1.5px] bg-[var(--text)]"
-                                transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                              />
-                            )}
-                          </button>
+                    <div className="flex items-center gap-1.5">
+                      {Array.from({ length: totalPages }, (_, i) => i + 1)
+                        .filter(
+                          (page) =>
+                            page === 1 ||
+                            page === totalPages ||
+                            Math.abs(page - currentPage) <= 1
                         )
-                      )}
+                        .reduce<(number | "...")[]>((acc, page, idx, arr) => {
+                          if (idx > 0 && page - arr[idx - 1] > 1) {
+                            acc.push("...");
+                          }
+                          acc.push(page);
+                          return acc;
+                        }, [])
+                        .map((item, idx) =>
+                          item === "..." ? (
+                            <span
+                              key={`dots-${idx}`}
+                              className="px-1.5 text-xs font-mono text-[var(--text-subtle)] select-none"
+                            >
+                              …
+                            </span>
+                          ) : (
+                            <button
+                              key={item}
+                              onClick={() => {
+                                setCurrentPage(item);
+                                window.scrollTo({ top: 0, behavior: "smooth" });
+                              }}
+                              className={`min-w-[36px] h-9 px-2.5 rounded-xl border text-xs font-mono font-bold transition-all active:scale-95 ${
+                                currentPage === item
+                                  ? "bg-[var(--text)] text-[var(--bg)] border-[var(--text)] shadow-md"
+                                  : "bg-[var(--bg-card)] text-[var(--text-muted)] border-[var(--border)] hover:border-[var(--text)] hover:text-[var(--text)]"
+                              }`}
+                            >
+                              {item}
+                            </button>
+                          )
+                        )}
+                    </div>
 
                     <button
                       onClick={() => {
@@ -860,9 +922,9 @@ export default function PortfolioClient({
                       }}
                       disabled={currentPage === totalPages}
                       aria-label="Next page"
-                      className="px-3 py-1.5 text-xs font-mono text-[var(--text-subtle)] hover:text-[var(--text)] disabled:opacity-25 disabled:cursor-not-allowed transition-colors"
+                      className="h-9 px-3.5 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] text-xs font-mono font-bold text-[var(--text)] hover:border-[var(--text)] hover:bg-[var(--bg-hover)] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                     >
-                      →
+                      Next →
                     </button>
                   </div>
                 )}
@@ -1195,7 +1257,7 @@ export default function PortfolioClient({
       </main>
 
       {/* MINIMAL FOOTER WITH REDUCED MARGIN */}
-      <footer className="border-t border-[var(--border)] py-6 text-xs text-[var(--text-muted)] bg-[var(--bg-card)]">
+      <footer className="mt-auto border-t border-[var(--border)] py-6 text-xs text-[var(--text-muted)] bg-[var(--bg-card)]">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8 flex items-center justify-between gap-4 font-mono">
           <div>© 2026 Rojish Sakhakarmi - Kathmandu, Nepal</div>
         </div>

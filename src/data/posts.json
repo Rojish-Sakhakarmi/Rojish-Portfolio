@@ -1,5 +1,118 @@
 [
   {
+    "slug": "what-is-a-demat-account-in-nepal",
+    "title": "What Is a Demat Account in Nepal? How It Works and How to Open One",
+    "category": "Finance",
+    "date": "2026-09-03",
+    "excerpt": "Want to buy IPOs or NEPSE shares? Learn what a Demat account is, what your 16-digit BOID number means, how much it costs each year, and how to open one in Nepal.",
+    "body": [
+      "If you want to apply for an IPO or buy shares in the **Nepal Stock Exchange (NEPSE)**, the very first account you will hear about is a **Demat account**.",
+      "Back when I started learning about Nepal's market, the word *Demat* sounded intimidating. In reality, it is one of the simplest tools in the entire financial system.",
+      "**What Is a Demat Account?**",
+      "**Demat** is short for **Dematerialized Account**.",
+      "Years ago, buying shares in Nepal meant keeping physical paper certificates inside a cupboard at home. You could lose them, tear them, or spend weeks waiting to transfer them after selling. Today, a Demat account replaces all that paper with a **digital locker** managed centrally by **CDSC (CDS and Clearing Limited)**.",
+      "Whenever you get allotted an IPO or buy shares from the secondary market, those shares sit electronically inside your Demat account.",
+      "**Understanding Your 16-Digit BOID**",
+      "When your account opens, you receive a **16-digit BOID (Beneficial Owner Identification Number)**.",
+      "Think of your BOID like your bank account number, except it holds shares instead of rupees. The first eight digits identify your **Depository Participant (DP)**, and the last eight digits uniquely identify *you*.",
+      "**How Much Does It Cost and How Do You Open One?**",
+      "You can open a Demat account at almost any commercial bank, development bank, merchant bank (Capital), or licensed stock broker in Nepal.",
+      "* **Documents Needed:** Citizenship certificate (or national ID), a passport-size photo, and an active Nepali bank account.\n* **Annual Renewal Fee:** **Rs. 100 per year** (if you skip renewal, your account can be temporarily frozen until you pay).",
+      "**My Take**",
+      "You do not need thousands of rupees to open a Demat account. Setting one up takes one quick bank visit (or online form) and lasts for life as long as you renew it once a year.",
+      "*Disclaimer: This article is for educational purposes only and does not constitute financial or investment advice. Always verify current DP fees and KYC requirements with your bank or official CDSC notices.*"
+    ]
+  },
+  {
+    "slug": "what-is-meroshare-nepal-guide",
+    "title": "What Is MeroShare? Features, Cost, and How It Differs From a Demat Account",
+    "category": "Finance",
+    "date": "2026-09-03",
+    "excerpt": "Confused about the difference between Demat and MeroShare? Learn what MeroShare actually does, its yearly fee, and the key features every NEPSE beginner uses.",
+    "body": [
+      "Almost every new investor in Nepal asks the exact same question during their first week: *\"I already opened a Demat account, so why do I need **MeroShare** too?\"*",
+      "The easiest way to remember it is simple: **your Demat account is the bank vault, and MeroShare is your mobile banking app**. You need both to manage your shares comfortably from your phone.",
+      "**What Is MeroShare?**",
+      "**MeroShare** is an official online web portal and mobile app developed by **CDSC (CDS and Clearing Limited)**.",
+      "Without MeroShare, you would have to visit your bank or DP physically just to check your share balance or fill out paper forms. With MeroShare, everything happens online in seconds.",
+      "**The 4 Features You Will Use Most**",
+      "Once you log in using your DP name, username, and password, you will spend almost all your time in these four tabs:",
+      "* **My ASBA:** This is where you apply for open **IPOs, FPOs, Right Shares, and Mutual Funds**, and check your allotment status afterward.\n* **My Portfolio:** Shows every share you currently own along with its live market value based on the latest NEPSE closing price.\n* **My Purchase Source:** Where you update your **WACC (Weighted Average Cost of Capital)** after buying shares so the right Capital Gains Tax is calculated when you sell.\n* **My EDIS:** Used to electronically transfer shares to the buyer within **T+1** after you sell on TMS, helping you avoid the **20% closeout penalty**.",
+      "**Annual Renewal Cost**",
+      "Keeping MeroShare active costs just **Rs. 50 per year** (separate from the Rs. 100 Demat fee). Most investors renew both together right inside the portal using eSewa, Khalti, or ConnectIPS.",
+      "**My Take**",
+      "Even if you only apply for IPOs and never touch live secondary market charts, activating MeroShare from day one saves you hours of bank lines. Protect your login password and 4-digit transaction PIN just like your bank app.",
+      "*Disclaimer: This article is for educational purposes only and does not constitute financial or investment advice. Always use the official CDSC MeroShare portal or verified app to protect your account.*"
+    ]
+  },
+  {
+    "slug": "role-of-bank-vs-capital-in-nepal-stock-market",
+    "title": "Role of a Bank vs. Capital (Merchant Banker) in Nepal's Stock Market",
+    "category": "Finance",
+    "date": "2026-09-03",
+    "excerpt": "Not sure whether to go to your bank or a Capital firm for IPOs, Demat, or dividends? Learn the exact role banks and merchant bankers play in the Nepali stock market.",
+    "body": [
+      "When you start investing in Nepal, you will constantly see two names side by side: a **commercial bank** (like Nabil Bank, Global IME, or Siddhartha Bank) and its **Capital** (like Nabil Invest, Global IME Capital, or Siddhartha Capital).",
+      "Because they often share the same brand name, beginners assume they do the exact same thing. In reality, they handle two completely different sides of the **Nepal Stock Exchange (NEPSE)**.",
+      "**What Your Bank Does (Cash and C-ASBA)**",
+      "Your bank is where your actual **Nepali rupees** live. In the stock market, its main job is handling money movement:",
+      "* **Provides C-ASBA and CRN:** When you apply for an IPO, your bank holds your application money securely inside your own savings account until allotment.\n* **Receives Cash Dividends:** Whenever a company or mutual fund pays a cash dividend, it deposits directly into your linked bank account.\n* **Funds Your Broker TMS:** You transfer collateral from your bank account to your stock broker whenever you buy shares in the secondary market.",
+      "**What a Capital (Merchant Banker) Does**",
+      "A **Capital** (officially called a *Merchant Banker*) is a specialized subsidiary licensed by SEBON to handle **securities and share administration**, not regular savings accounts.",
+      "Their main jobs include:\n* **Issue Management:** Running new IPOs, FPOs, and right share launches for companies entering NEPSE.\n* **Share Registrar (RTS):** Keeping the official record of shareholders, distributing bonus shares, and handling dividend processing for listed companies.\n* **Mutual Fund Management:** Pooling money from investors to run closed-end and open-ended mutual funds.\n* **DP Services:** Opening and renewing Demat and MeroShare accounts.",
+      "**My Take**",
+      "Next time you need to update your **CRN or link your bank account**, go to your **bank branch**. Next time you have an issue with **IPO allotment, unclaimed dividends, or share registration**, check with the company's assigned **Capital**. Knowing who does what saves you a lot of wasted trips.",
+      "*Disclaimer: This article is for educational purposes only and does not constitute financial or investment advice. Always check official SEBON and CDSC notices for authorized merchant bankers.*"
+    ]
+  },
+  {
+    "slug": "what-is-dp-depository-participant-nepal",
+    "title": "What Is a DP (Depository Participant) in Nepal? A Simple Guide",
+    "category": "Finance",
+    "date": "2026-09-03",
+    "excerpt": "Every Demat account in Nepal is opened through a DP. Learn what a Depository Participant actually does, how to pick one, and when you need to contact them.",
+    "body": [
+      "When you log into **MeroShare**, the very first dropdown box asks you to select your **DP**. For complete beginners in Nepal, picking the wrong name out of dozens of banks, capitals, and brokers can feel confusing right at the login screen.",
+      "Here is what a **DP (Depository Participant)** actually is in plain language.",
+      "**What Is a DP?**",
+      "**DP** stands for **Depository Participant**.",
+      "In Nepal, all electronic shares are kept centrally inside **CDSC (CDS and Clearing Limited)**. However, everyday investors cannot walk directly into CDSC to open a Demat account. Instead, CDSC authorizes licensed banks, merchant banks (Capitals), and stock brokers to act as local service agents—and those agents are called **DPs**.",
+      "**What Does Your DP Actually Handle?**",
+      "Think of your DP as the customer service desk for your Demat and MeroShare accounts. You contact your DP whenever you need to:",
+      "* **Open a new Demat and MeroShare account.**\n* **Reset a forgotten MeroShare password** or update your email and phone number.\n* **Change your linked bank account** (for example, if you want dividends sent to a different bank).\n* **Renew your Demat and MeroShare** if your account expires.",
+      "**Does It Matter Which DP You Choose?**",
+      "From a safety standpoint, your shares are stored with CDSC regardless of which DP you pick.",
+      "However, from a convenience standpoint, choosing a **DP connected to your main bank** (or one with fast online customer support) makes life much easier. When you need a password reset or bank update, having a responsive DP saves you from chasing unresponsive phone lines.",
+      "**My Take**",
+      "You can actually hold up to **two Demat accounts** in Nepal through different DPs if you want, though for almost every beginner, **one well-maintained Demat account** with a responsive DP is more than enough. Always keep your DP name and 16-digit BOID saved in your phone notes.",
+      "*Disclaimer: This article is for educational purposes only and does not constitute financial or investment advice. Always verify licensed DPs directly on the official CDSC website.*"
+    ]
+  },
+  {
+    "slug": "what-is-ipo-and-how-to-start-applying-nepal",
+    "title": "What Is an IPO in Nepal? Accounts You Need and How to Start Applying",
+    "category": "NEPSE & Investing",
+    "date": "2026-09-01",
+    "excerpt": "New to the Nepali stock market? Learn what an IPO is, the exact accounts you need to open before applying, and how to submit your first application on MeroShare.",
+    "body": [
+      "If you ask almost any investor in Nepal how they got started in the **Nepal Stock Exchange (NEPSE)**, the answer is almost always the same: *applying for their first IPO*.",
+      "Before you ever open a broker account or look at live stock charts, understanding what an **IPO** is and setting up the right accounts once makes the entire process take less than two minutes from your phone.",
+      "**What Is an IPO?**",
+      "**IPO** stands for **Initial Public Offering**. It is the process where a private company in Nepal sells its shares to everyday investors for the very first time to raise capital for expansion or business operations.",
+      "In Nepal, most general public IPOs are issued at a par value of **Rs. 100 per share**, with a typical minimum application of **10 units (Rs. 1,000)**. Because far more people apply than there are shares available, allotment usually happens through a lottery system.",
+      "**The 4 Things You Must Set Up Before Applying**",
+      "Before submitting your first application, you need four basic accounts and numbers linked in **your own name** (your name must match across your citizenship certificate, bank account, and Demat record):",
+      "* **1. Bank Account (C-ASBA Enabled):** An active savings account at any of Nepal's C-ASBA participating commercial or development banks.\n* **2. Demat Account:** A digital locker opened through a Depository Participant (DP) like a bank, Capital, or broker. It gives you a **16-digit BOID** and costs about **Rs. 100 per year** to renew.\n* **3. MeroShare Account:** CDSC's online portal and mobile app (`meroshare.cdsc.com.np`) that lets you apply for IPOs and view your shares. It costs **Rs. 50 per year** to renew.\n* **4. CRN (C-ASBA Registration Number):** A one-time number issued by your bank that connects your savings account to MeroShare.",
+      "**How to Start Applying on MeroShare**",
+      "Once your setup is ready and an IPO opens, applying takes just a few taps:",
+      "1. Log in to **MeroShare**, select your DP, and open **My ASBA**.\n2. Click **Apply for Issue** under the *Current Issue* tab and pick the open company.\n3. Select your linked bank account, enter the number of units (usually **10 kitta** for oversubscribed issues), and type your **CRN**.\n4. Confirm with your **4-digit transaction PIN** and submit.",
+      "Your bank only **blocks** the Rs. 1,000 inside your account rather than withdrawing it. If you get allotted, the money is deducted and shares land in your Demat; if not, the full amount unblocks automatically.",
+      "**My Take**",
+      "Setting up your **bank, Demat, MeroShare, and CRN** takes just one afternoon, and once it is done, you are ready for every future IPO in Nepal. Keep your login details private, stick to your own name, and never worry if you miss a few lotteries in a row.",
+      "*Disclaimer: This article is for educational purposes only and does not constitute financial or investment advice. Always verify official IPO notices through SEBON, CDSC, or MeroShare before applying.*"
+    ]
+  },
+  {
     "slug": "what-is-leverage-in-forex-trading",
     "title": "What Is Leverage in Forex Trading? Why High Ratios Blow Beginner Accounts",
     "category": "Trading & Crypto",
